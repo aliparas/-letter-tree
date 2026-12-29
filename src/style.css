@@ -1,0 +1,30 @@
+:root { --cream: #fff4e2; --hand: 'Nanum Pen Script', cursive; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #05060f; }
+body { font: 18px/1.4 Newsreader, Georgia, serif; color: var(--cream); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#scene, #scene canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+
+#intro { position: fixed; inset: 0; pointer-events: none; transition: opacity .8s; }
+#intro.gone { opacity: 0; } #intro.gone * { pointer-events: none; }
+h1 { position: absolute; left: 20px; right: 20px; top: 24vh; text-align: center; font: italic 400 clamp(36px, 5vh + 2px, 60px)/1.1 Newsreader, serif; }
+h1 span { display: block; }
+#seed { pointer-events: auto; position: absolute; left: 50%; top: var(--y, 80vh); width: 190px; height: 150px; translate: -50% -50%; display: grid; place-items: start center; font-style: italic; font-size: 20px; border-radius: 50%; }
+
+#pins { transition: opacity .5s; opacity: 0; pointer-events: none; } #pins.on { opacity: 1; pointer-events: auto; }
+#pins button { position: fixed; left: 0; top: 0; border-radius: 4px; }
+#pins span { position: absolute; left: 50%; top: calc(100% - 2px); translate: -50%; white-space: nowrap; background: #1d2140; color: #ffe2b0; font-size: 14px; line-height: 1; padding: 5px 13px 6px; border-radius: 20px; } #pins span:empty { display: none; }
+#hint { position: fixed; left: 50%; translate: -50%; top: max(26px, 5vh); width: max-content; max-width: calc(100vw - 40px); text-align: center; font-style: italic; font-size: 21px; line-height: 1.25; opacity: 0; transition: opacity .5s; pointer-events: none; text-shadow: 0 0 12px #05060f, 0 0 4px #05060f; } #hint.on { opacity: 1; }
+
+#bar { position: fixed; left: 16px; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+#bar button, .voice { padding: 10px 21px 12px; border-radius: 25px; background: #1d2140; color: #ffe2b0; line-height: 1.25; }
+#bar #next { background: #ffe2b0; color: #1d2140; } #bar button { transition: opacity .35s; }
+#caption { position: fixed; left: 20px; right: 20px; top: var(--y, 50vh); text-align: center; font: 30px/1 var(--hand); opacity: 0; transition: opacity .8s; pointer-events: none; text-shadow: 0 0 10px #05060f, 0 0 3px #05060f; } #caption.on { opacity: 1; }
+#extra { position: fixed; left: 0; right: 0; bottom: calc(78px + env(safe-area-inset-bottom)); display: flex; justify-content: center; }
+.voice { position: relative; overflow: hidden; background: var(--cream); color: #2b2a33; } .voice i { position: absolute; inset: 0; background: #f0c27c; transform: scaleX(var(--p, 0)); transform-origin: left; } .voice span { position: relative; font-variant-numeric: tabular-nums; }
+#sound { position: fixed; z-index: 5; right: 12px; top: calc(12px + env(safe-area-inset-top)); padding: 8px 10px; font-size: 15px; opacity: .8; }
+@media (max-width: 600px) { #hint { top: calc(54px + env(safe-area-inset-top)); } }
+html, body, #pins, #pins button { touch-action: none; }      /* two fingers zoom the tree, not the page */

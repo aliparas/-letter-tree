@@ -1,0 +1,21 @@
+{
+  "name": "letter-tree",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "reel": "node tools/reel/render.mjs",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^6.0.1",
+    "@fontsource/nanum-pen-script": "^6.0.1",
+    "@fontsource/newsreader": "^6.0.2",
+    "three": "^0.188.0"
+  }
+}

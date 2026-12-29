@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05060f">
+<title>Letter tree</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect y='5' width='32' height='22' rx='2' fill='%23f6ead2'/><path d='M0 5l16 13L32 5z' fill='%23ead9b8'/><circle cx='16' cy='17' r='5' fill='%23b5323c'/></svg>">
+</head>
+<body>
+  <div id="scene" aria-hidden="true"></div>
+  <div id="intro"><h1></h1><button id="seed" type="button"><span>tap the seed</span></button></div>
+  <div id="pins"></div>
+  <p id="hint" role="status"></p>
+  <div id="stage" role="dialog" aria-modal="true" hidden>
+    <div id="text" class="sr"></div>
+    <p id="caption"></p>
+    <div id="extra"></div>
+    <div id="bar"><button id="next" type="button"></button><button id="back" type="button">Put it back</button></div>
+  </div>
+  <button id="sound" type="button" aria-pressed="true" hidden>Sound on</button>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
